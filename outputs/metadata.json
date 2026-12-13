@@ -1,0 +1,51 @@
+{
+  "high_load_quantile": 0.75,
+  "high_load_threshold": 83630.59,
+  "target_stats": {
+    "min": 37083.13,
+    "median": 69755.32,
+    "p75": 83630.59,
+    "max": 134208.15,
+    "mean": 71185.51
+  },
+  "weather_stats": {
+    "Temperature": {
+      "min": 3.247,
+      "max": 39.78,
+      "median": 18.81
+    },
+    "Humidity": {
+      "min": 11.34,
+      "max": 94.8,
+      "median": 69.85
+    },
+    "WindSpeed": {
+      "min": 0.05,
+      "max": 6.483,
+      "median": 0.086
+    },
+    "GeneralDiffuseFlows": {
+      "min": 0.004,
+      "max": 1163.0,
+      "median": 5.762
+    },
+    "DiffuseFlows": {
+      "min": 0.011,
+      "max": 936.0,
+      "median": 5.065
+    }
+  },
+  "feature_columns": [
+    "Temperature",
+    "Humidity",
+    "WindSpeed",
+    "GeneralDiffuseFlows",
+    "DiffuseFlows",
+    "Month",
+    "Day",
+    "DayOfWeek",
+    "Hour",
+    "Minute"
+  ],
+  "target_column": "Total_Power_Consumption"
+}

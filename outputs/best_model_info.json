@@ -1,0 +1,13 @@
+{
+  "model_name": "Random Forest",
+  "classifier_class": "weka.classifiers.trees.RandomForest",
+  "source_model_path": "models/random_forest.model",
+  "best_model_path": "models/best_model.model",
+  "selection_criterion": "Lowest RMSE on test set",
+  "metrics": {
+    "Correlation": 0.9958,
+    "R2": 0.9915,
+    "MAE": 1067.74,
+    "RMSE": 1578.97
+  }
+}

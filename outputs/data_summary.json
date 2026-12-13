@@ -1,0 +1,35 @@
+{
+  "raw_rows": 52416,
+  "clean_rows": 52416,
+  "duplicates_removed": 0,
+  "missing_rows_removed": 0,
+  "train_rows": 41932,
+  "test_rows": 10484,
+  "feature_columns": [
+    "Temperature",
+    "Humidity",
+    "WindSpeed",
+    "GeneralDiffuseFlows",
+    "DiffuseFlows",
+    "Month",
+    "Day",
+    "DayOfWeek",
+    "Hour",
+    "Minute"
+  ],
+  "target_column": "Total_Power_Consumption",
+  "final_columns": [
+    "Temperature",
+    "Humidity",
+    "WindSpeed",
+    "GeneralDiffuseFlows",
+    "DiffuseFlows",
+    "Month",
+    "Day",
+    "DayOfWeek",
+    "Hour",
+    "Minute",
+    "Total_Power_Consumption"
+  ],
+  "high_load_threshold": 83630.59
+}

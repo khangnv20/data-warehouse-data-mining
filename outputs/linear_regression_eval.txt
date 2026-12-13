@@ -1,0 +1,43 @@
+
+=== Classifier model (full training set) ===
+
+
+Linear Regression Model
+
+Total_Power_Consumption =
+
+   1300.987  * Temperature +
+    -10.7769 * Humidity +
+    316.9511 * WindSpeed +
+     -5.3167 * GeneralDiffuseFlows +
+    -15.2123 * DiffuseFlows +
+   -711.9224 * Month +
+     17.8599 * Day +
+   -533.2423 * DayOfWeek +
+   1529.4108 * Hour +
+  37321.7813
+
+Time taken to build model: 0.58 seconds
+
+Time taken to test model on training data: 0.26 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.7957
+Mean absolute error                   8198.4579
+Root mean squared error              10392.2106
+Relative absolute error                 59.0693 %
+Root relative squared error             60.5646 %
+Total Number of Instances            41932     
+
+Time taken to test model on test data: 0.07 seconds
+
+=== Error on test data ===
+
+Correlation coefficient                  0.7973
+Mean absolute error                   8138.8627
+Root mean squared error              10309.475 
+Relative absolute error                 58.6675 %
+Root relative squared error             60.3619 %
+Total Number of Instances            10484     
+

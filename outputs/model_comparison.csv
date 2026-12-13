@@ -1,0 +1,4 @@
+Model,Classifier,Correlation,R2,MAE,RMSE
+Random Forest,weka.classifiers.trees.RandomForest,0.9958,0.9915,1067.74,1578.97
+M5P,weka.classifiers.trees.M5P,0.9782,0.9565,1455.01,3562.78
+Linear Regression,weka.classifiers.functions.LinearRegression,0.7973,0.6356,8138.86,10309.48

@@ -4,9 +4,5 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.tmp
-libs/*.jar
-libs/*.zip
-data/raw/*.csv
-data/processed/*.csv
-data/processed/*.arff
-models/*.model
+models/best_model.model
+models/random_forest.model

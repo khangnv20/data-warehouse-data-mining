@@ -29,24 +29,16 @@ Hệ thống dự báo tổng công suất tiêu thụ điện 3 khu vực (`Tot
     └── predict.py             # Suy luận 1 mẫu qua best_model.model
 ```
 
-## Cài đặt môi trường
+## Cài đặt và chạy ngay
 
-Yêu cầu Python 3.10+ và Java (JDK 11+):
+Repository đã bao gồm sẵn `libs/weka.jar` (Weka 3.8.6), dữ liệu (`data/raw/`, `data/processed/`) và mô hình tốt nhất (`models/best_model.model.gz`, tự động giải nén ở lần dự đoán đầu tiên). Chỉ cần máy có **Python 3.10+** và **Java (JDK 11+)**:
 
 ```bash
 pip install -r requirements.txt
+streamlit run app.py
 ```
 
-Tải Weka 3.8.6 vào `libs/weka.jar` và kiểm tra:
-
-```bash
-curl -fL "https://downloads.sourceforge.net/project/weka/weka-3-8/3.8.6/weka-3-8-6.zip" -o /tmp/weka-3-8-6.zip
-python3 -c "import zipfile, shutil; z=zipfile.ZipFile('/tmp/weka-3-8-6.zip'); shutil.copyfileobj(z.open('weka-3-8-6/weka.jar'), open('libs/weka.jar','wb'))"
-rm -f /tmp/weka-3-8-6.zip
-java --add-opens=java.base/java.lang=ALL-UNNAMED -cp libs/weka.jar weka.core.Version
-```
-
-## Chạy toàn bộ pipeline
+### Chạy lại toàn bộ pipeline từ đầu (tùy chọn)
 
 1. **Tiền xử lý dữ liệu và xác định ngưỡng tiêu thụ cao (P75 = `83,630.59 kW` trên tập train):**
 
@@ -64,12 +56,6 @@ python3 src/train_compare.py
 
 ```bash
 python3 src/predict.py
-```
-
-4. **Khởi chạy ứng dụng web Streamlit:**
-
-```bash
-streamlit run app.py
 ```
 
 ## Kết quả so sánh 3 mô hình (tập kiểm thử, 20%)

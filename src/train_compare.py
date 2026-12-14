@@ -1,3 +1,4 @@
+import gzip
 import json
 import shutil
 import sys
@@ -49,6 +50,10 @@ def train_and_compare() -> dict[str, object]:
     best_result = next(r for r in results if r["Model"] == best_row["Model"])
     source_path = Path(str(best_result["model_path"]))
     shutil.copy2(source_path, BEST_MODEL_PATH)
+    with source_path.open("rb") as src_file, gzip.open(
+        BEST_MODEL_PATH.with_suffix(".model.gz"), "wb", compresslevel=9
+    ) as gz_file:
+        shutil.copyfileobj(src_file, gz_file)
 
     best_info = {
         "model_name": str(best_row["Model"]),

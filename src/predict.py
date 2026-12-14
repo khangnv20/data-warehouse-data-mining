@@ -87,8 +87,22 @@ def _parse_weka_csv_prediction(stdout: str) -> float:
     raise RuntimeError(f"Failed to parse Weka prediction from output:\n{stdout}")
 
 
+def _ensure_best_model() -> None:
+    if BEST_MODEL_PATH.exists():
+        return
+    gz_path = BEST_MODEL_PATH.with_suffix(".model.gz")
+    if not gz_path.exists():
+        raise FileNotFoundError(f"Best model not found at {BEST_MODEL_PATH} or {gz_path}")
+    import gzip
+    import shutil
+
+    with gzip.open(gz_path, "rb") as src_file, BEST_MODEL_PATH.open("wb") as dst_file:
+        shutil.copyfileobj(src_file, dst_file)
+
+
 def predict_power(dt: datetime, weather: dict[str, float]) -> dict[str, object]:
     """Predict total power consumption and high-load status using the best Weka model."""
+    _ensure_best_model()
     metadata = load_metadata()
     best_info = load_best_model_info()
     frame = build_inference_frame(dt, weather)
